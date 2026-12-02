@@ -9,7 +9,7 @@ package lab07;
  */
 public class Main {
 
-    private static final int ITEMS = 6;
+    private static final int ITEMS = 8;
 
     public static void main(String[] args) throws InterruptedException {
         ThreadLogger.reset();
