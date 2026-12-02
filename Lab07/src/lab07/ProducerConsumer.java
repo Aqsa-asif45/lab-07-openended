@@ -10,13 +10,14 @@ import java.util.Queue;
 public class ProducerConsumer {
 
     /** Shared resource: a buffer with a fixed capacity. */
-    static class Buffer {
+    static class Buffer implements SharedBuffer {
         private final Queue<Integer> items = new LinkedList<>();
         private final int capacity;
 
         Buffer(int capacity) { this.capacity = capacity; }
 
         // synchronized: only one thread at a time can run put() or take() on this buffer
+        @Override
         public synchronized void put(int item) throws InterruptedException {
             while (items.size() == capacity) {
                 ThreadLogger.log("buffer FULL -> wait()");
@@ -28,6 +29,7 @@ public class ProducerConsumer {
             ThreadLogger.log("notifyAll() sent");
         }
 
+        @Override
         public synchronized int take() throws InterruptedException {
             while (items.isEmpty()) {
                 ThreadLogger.log("buffer EMPTY -> wait()");
@@ -43,37 +45,7 @@ public class ProducerConsumer {
 
     public static void run(int itemCount) throws InterruptedException {
         ThreadLogger.log("===== PART 2: Producer-Consumer with synchronized/wait/notify =====");
-        Buffer buffer = new Buffer(3);
-
-        Thread producer = new Thread(() -> {
-            ThreadLogger.log("STARTED");
-            try {
-                for (int i = 1; i <= itemCount; i++) {
-                    buffer.put(i);
-                    Thread.sleep(100); // producer is faster
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            ThreadLogger.log("STOPPED");
-        }, "Producer");
-
-        Thread consumer = new Thread(() -> {
-            ThreadLogger.log("STARTED");
-            try {
-                for (int i = 1; i <= itemCount; i++) {
-                    buffer.take();
-                    Thread.sleep(300); // consumer is slower -> buffer fills up
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            ThreadLogger.log("STOPPED");
-        }, "Consumer");
-
-        producer.start();
-        consumer.start();
-        producer.join();
-        consumer.join();
+        // REFACTORED: thread code is shared in SharedBuffer.runProducerConsumer()
+        SharedBuffer.runProducerConsumer(new Buffer(3), itemCount, "Producer", "Consumer");
     }
 }

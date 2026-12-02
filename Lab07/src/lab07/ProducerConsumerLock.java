@@ -14,7 +14,7 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 public class ProducerConsumerLock {
 
-    static class LockBuffer {
+    static class LockBuffer implements SharedBuffer {
         private final Queue<Integer> items = new LinkedList<>();
         private final int capacity;
         private final ReentrantLock lock = new ReentrantLock(true); // fair lock
@@ -23,6 +23,7 @@ public class ProducerConsumerLock {
 
         LockBuffer(int capacity) { this.capacity = capacity; }
 
+        @Override
         public void put(int item) throws InterruptedException {
             lock.lock();                 // like entering a synchronized block
             try {
@@ -39,6 +40,7 @@ public class ProducerConsumerLock {
             }
         }
 
+        @Override
         public int take() throws InterruptedException {
             lock.lock();
             try {
@@ -59,37 +61,7 @@ public class ProducerConsumerLock {
 
     public static void run(int itemCount) throws InterruptedException {
         ThreadLogger.log("===== PART 3: Producer-Consumer with ReentrantLock =====");
-        LockBuffer buffer = new LockBuffer(3);
-
-        Thread producer = new Thread(() -> {
-            ThreadLogger.log("STARTED");
-            try {
-                for (int i = 1; i <= itemCount; i++) {
-                    buffer.put(i);
-                    Thread.sleep(100);
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            ThreadLogger.log("STOPPED");
-        }, "LockProducer");
-
-        Thread consumer = new Thread(() -> {
-            ThreadLogger.log("STARTED");
-            try {
-                for (int i = 1; i <= itemCount; i++) {
-                    buffer.take();
-                    Thread.sleep(300);
-                }
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-            }
-            ThreadLogger.log("STOPPED");
-        }, "LockConsumer");
-
-        producer.start();
-        consumer.start();
-        producer.join();
-        consumer.join();
+        // REFACTORED: thread code is shared in SharedBuffer.runProducerConsumer()
+        SharedBuffer.runProducerConsumer(new LockBuffer(3), itemCount, "LockProducer", "LockConsumer");
     }
 }
