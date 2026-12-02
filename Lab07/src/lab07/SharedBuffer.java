@@ -1,13 +1,5 @@
 package lab07;
 
-/**
- * REFACTORING (new file):
- *   Before: ProducerConsumer and ProducerConsumerLock each had their OWN copy of
- *           the producer thread and consumer thread code (the same ~30 lines twice).
- *   After : both buffers implement this interface, and the producer/consumer
- *           threads are written ONCE in runProducerConsumer(), which works with
- *           any SharedBuffer (synchronized version OR ReentrantLock version).
- */
 public interface SharedBuffer {
 
     void put(int item) throws InterruptedException;

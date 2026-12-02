@@ -9,20 +9,16 @@ package lab07;
  */
 public class Main {
 
-<<<<<<< HEAD
     private static final int ITEMS = 10;
-=======
-    private static final int ITEMS = 8;
->>>>>>> branch 'main' of https://github.com/Aqsa-asif45/lab-07-openended.git
 
     public static void main(String[] args) throws InterruptedException {
         ThreadLogger.reset();
 
-        ThreadLifecycleDemo.run();        // start, sleep, join, stop
-        ProducerConsumer.run(ITEMS);      // synchronized + wait/notify
-        ProducerConsumerLock.run(ITEMS);  // ReentrantLock + Condition
+        ThreadLifecycleDemo.run();        
+        ProducerConsumer.run(ITEMS);      
+        ProducerConsumerLock.run(ITEMS);  
 
         ThreadLogger.log("===== ALL PARTS FINISHED - see thread_log.txt =====");
-        ThreadLogger.close();             // write the buffered log to the file
+        ThreadLogger.close();
     }
 }
