@@ -9,7 +9,11 @@ package lab07;
  */
 public class Main {
 
+<<<<<<< HEAD
     private static final int ITEMS = 10;
+=======
+    private static final int ITEMS = 8;
+>>>>>>> branch 'main' of https://github.com/Aqsa-asif45/lab-07-openended.git
 
     public static void main(String[] args) throws InterruptedException {
         ThreadLogger.reset();
