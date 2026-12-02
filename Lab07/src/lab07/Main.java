@@ -12,5 +12,8 @@ public class Main {
      
 
         ThreadLogger.log("ALL PARTS FINISHED");
+        
+        ProducerConsumer.run(ITEMS);      
+        ProducerConsumerLock.run(ITEMS);  
     }
 }
