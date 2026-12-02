@@ -1,0 +1,17 @@
+===== Thread Log - Lab 07 =====
+[22:05:03.288] [main] ===== PART 1: Thread lifecycle (start, sleep, join, stop) =====
+[22:05:03.306] [main] Calculator state before start: NEW
+[22:05:03.308] [Calculator] STARTED calculation
+[22:05:03.309] [Reporter] STARTED, waiting for Calculator using join()
+[22:05:03.310] [DataLogger] STARTED data logging
+[22:05:03.313] [DataLogger] logging data record #1
+[22:05:03.361] [main] Calculator state while running: TIMED_WAITING
+[22:05:03.614] [DataLogger] logging data record #2
+[22:05:03.917] [DataLogger] logging data record #3
+[22:05:04.220] [DataLogger] logging data record #4
+[22:05:04.324] [Calculator] FINISHED calculation, sum of squares = 385
+[22:05:04.327] [Reporter] Calculator done -> REPORT: result = 385
+[22:05:04.330] [main] Calculator state after join: TERMINATED
+[22:05:04.332] [DataLogger] STOPPED data logging
+[22:05:04.335] [main] DataLogger state after stop: TERMINATED
+[22:05:04.338] [main] ALL PARTS FINISHED
